@@ -2,6 +2,8 @@
 
 Parches y configuración para [LarpCity](https://github.com/larpcity/larp) v1.4-rc.1 (`5bbbfdb6`) en Linux con Proton, pensados para tarjetas de 6 GB (probado en una RTX 4050 Laptop). Configuración de referencia: 1080p, DLSS Rendimiento (960×544), generación de cuadros 2x, presupuesto de tarjeta 6000 MB y de streaming 3000 MB.
 
+Proyecto personal no oficial. No está afiliado ni respaldado por LarpCity ni por los titulares del juego. No contiene archivos del juego: cada usuario necesita su propia copia. Ver [AVISO.md](AVISO.md).
+
 ## Qué incluye
 
 ### `parches/larp-v14-combo3.patch`
@@ -15,6 +17,9 @@ Base sin trazado de rayos por software (para usar con RT desactivado). Incluye:
 ### `parches/larp-v14-softrt.patch`
 Todo lo anterior más el **trazado de rayos por software**: 6 líneas en `crates/larp-shader/src/emit/sites/plan.rs` que, con `LARP_SOFT_RT=1`, hacen que el BVH del título se recorra en shader cuando la tarjeta no tiene RT por hardware. Recupera luz, sombras y reflejos con `nodxr` en vkd3d. Idea original de [gleb4456](https://github.com/gleb4456/LARP-no-rtx-fix).
 
+### `fuente` (rama)
+Código fuente completo de LarpCity `5bbbfdb6` con `larp-v14-softrt.patch` ya aplicado, listo para compilar. Es el código que corresponde a los parches y el que debe acompañar a cualquier binario que se comparta.
+
 ## Cómo aplicar y compilar
 
 ```bash
@@ -25,7 +30,15 @@ git apply /ruta/a/parches/larp-v14-softrt.patch   # o combo3 si no quieres RT po
 ./linux/build.sh
 ```
 
-Requiere las dependencias de compilación del proyecto (Rust, `dxc` en el PATH, etc.). Ver el README de LarpCity.
+O directamente desde la rama `fuente`:
+
+```bash
+git clone -b fuente https://github.com/dacs2019/larp-v14-lite.git larp-v14-fuente
+cd larp-v14-fuente
+./linux/build.sh
+```
+
+También se puede reconstruir con `scripts/armar-fuente.sh`. Requiere las dependencias de compilación del proyecto (Rust, `dxc` en el PATH, etc.). Ver el README de LarpCity.
 
 ## Configuración usada
 
@@ -93,7 +106,7 @@ Sin errores Xid en el kernel durante las pruebas. Los ajustes de `config/ajustes
 
 ## Créditos
 
-- [LarpCity](https://github.com/larpcity/larp) y sus contribuyentes.
+- **LarpCity** (`larpcity/larp`) y **VIctory** de Marvisak y colaboradores, **CNF** (`larp`) y la comunidad de LarpCity.
 - PRs #5694, #5691 y #5698 por sus autores.
 - Aviso sobre esperas de pipelines: Beef y la comunidad de LarpCity; el park retoma la idea del fork v6-070.
 - Trazado de rayos por software: gleb4456 (`LARP-no-rtx-fix`).
@@ -101,4 +114,4 @@ Sin errores Xid en el kernel durante las pruebas. Los ajustes de `config/ajustes
 
 ## Licencia
 
-GPL-3.0 (ver `LICENSE`). Este repositorio no contiene archivos del juego ni binarios; solo parches y scripts.
+GPL-3.0-or-later, la misma del proyecto original. Ver `LICENSE`. Los parches y el código fuente de la rama `fuente` se distribuyen bajo esa licencia; si compartes un binario compilado, comparte también el código fuente correspondiente (rama `fuente` o `scripts/armar-fuente.sh`). Este repositorio no contiene archivos del juego ni binarios.
